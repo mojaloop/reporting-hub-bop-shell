@@ -5,6 +5,7 @@ export interface Remote {
   label: string;
   menuComponent: string;
   appComponent: string;
+  baseUrl: string;
   url: string;
   scope: string;
   // The IAM permission that opens the remote, `<service>.<operationId>`. It

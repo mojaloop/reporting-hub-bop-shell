@@ -13,6 +13,7 @@ const remote = (path: string, permission?: string): Remote => ({
   label: path,
   menuComponent: 'Menu',
   appComponent: 'App',
+  baseUrl: '',
   url: '',
   scope: '',
   ...(permission !== undefined ? { permission } : {}),

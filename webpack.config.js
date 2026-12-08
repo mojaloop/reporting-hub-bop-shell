@@ -4,7 +4,6 @@ const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const { ModuleFederationPlugin } = require('webpack').container;
 const DotenvPlugin = require('dotenv-webpack');
 const path = require('path');
-const CopyPlugin = require('copy-webpack-plugin');
 
 require('dotenv').config({
   path: './.env',
@@ -163,9 +162,6 @@ module.exports = (env, argv) => ({
     ],
   },
   plugins: [
-    new CopyPlugin({
-      patterns: [{ from: 'public/runtime-env.js', to: 'runtime-env.js' }],
-    }),
     new EslintWebpackPlugin({
       extensions: ['ts', 'js', 'tsx', 'jsx'],
       exclude: ['node_modules'],

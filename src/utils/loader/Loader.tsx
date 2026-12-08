@@ -9,6 +9,7 @@ const pubSub = new PubSub();
 pubSub.dispatch('channel-A', 'channel-A queue message', { persist: 10000 });
 
 interface BaseLoaderProps {
+  baseUrl: string;
   url: string;
   scope: string;
   component: string;
@@ -49,16 +50,19 @@ export default class Loader extends Component<LoaderProps> {
 
   constructor(props: LoaderProps) {
     super(props);
-    const { url, scope, component, crossOrigin } = this.props;
+    const { baseUrl, url, scope, component, crossOrigin } = this.props;
 
     // load before mount so that it's stored in memory and won't cause
     // reloads when rendered again
-    this.AsyncComponent = React.lazy(loadComponent<LazyProps>(url, scope, component, crossOrigin));
+    this.AsyncComponent = React.lazy(
+      loadComponent<LazyProps>(baseUrl, url, scope, component, crossOrigin),
+    );
   }
 
   render() {
     const {
       // these ones are not passed down, only used internally
+      baseUrl,
       url,
       scope,
       component,

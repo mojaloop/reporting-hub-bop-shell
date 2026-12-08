@@ -57,5 +57,12 @@ module.exports = {
         'react/require-default-props': 'off',
       },
     },
+    {
+      files: ['*.d.ts'],
+      rules: {
+        '@typescript-eslint/naming-convention': 'off',
+        'no-underscore-dangle': 'off',
+      },
+    },
   ],
 };

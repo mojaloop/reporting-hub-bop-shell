@@ -8,11 +8,12 @@ import Menu from './Menu';
 import { Remote } from './types';
 
 function getRoutes(remotes: Remote[], authConfig: AuthConfig) {
-  return remotes.map(({ path, appComponent, url, scope, crossOrigin }) => {
+  return remotes.map(({ path, appComponent, baseUrl, url, scope, crossOrigin }) => {
     return (
       <Route path={path} key={path}>
         <Loader
           main
+          baseUrl={baseUrl}
           url={url}
           scope={scope}
           crossOrigin={crossOrigin}

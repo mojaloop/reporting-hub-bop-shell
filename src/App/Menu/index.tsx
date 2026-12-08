@@ -13,13 +13,14 @@ function isActive(pathname: string, path: string) {
 // A container is fetched when its section is entered, so opening the portal
 // costs one request rather than one per remote
 function getMenuItems(remotes: Remote[], pathname: string, onChange: (path: string) => void) {
-  return remotes.map(({ path, label, menuComponent, url, scope, crossOrigin }) => {
+  return remotes.map(({ path, label, menuComponent, baseUrl, url, scope, crossOrigin }) => {
     const children = [<Menu.Item key="back" path="/" label="back to main menu" back />];
     if (isActive(pathname, path)) {
       children.push(
         <Loader
           key="app"
           main={false}
+          baseUrl={baseUrl}
           url={url}
           scope={scope}
           crossOrigin={crossOrigin}
