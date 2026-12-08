@@ -5,21 +5,21 @@ export default async (): Promise<AppConfig & AuthConfig & ApiConfig & Customizat
   const baseUrl = `${protocol}//${host}`;
   // Using the same protocol as we've been loaded from to avoid Mixed Content error.
   const defaults = {
-    loginEndpoint: `${process.env.REACT_APP_LOGIN_URL}`,
-    loginProvider: `${process.env.REACT_APP_LOGIN_PROVIDER}`,
-    logoutEndpoint: `${process.env.REACT_APP_LOGOUT_URL}`,
-    authTokenEndpoint: `${process.env.REACT_APP_AUTH_TOKEN_URL}`,
+    loginEndpoint: process.env.REACT_APP_LOGIN_URL ?? '',
+    loginProvider: process.env.REACT_APP_LOGIN_PROVIDER ?? '',
+    logoutEndpoint: process.env.REACT_APP_LOGOUT_URL ?? '',
+    authTokenEndpoint: process.env.REACT_APP_AUTH_TOKEN_URL ?? '',
     isAuthEnabled: process.env.REACT_APP_AUTH_ENABLED !== 'false',
     basename: baseUrl,
-    authApiBaseUrl: `${process.env.REACT_APP_AUTH_API_BASE_URL}`,
+    authApiBaseUrl: process.env.REACT_APP_AUTH_API_BASE_URL ?? '',
     authMockApi: process.env.REACT_APP_AUTH_MOCK_API === 'true',
-    remoteApiBaseUrl: `${process.env.REACT_APP_REMOTE_API_BASE_URL}`,
+    remoteApiBaseUrl: process.env.REACT_APP_REMOTE_API_BASE_URL ?? '',
     remoteMockApi: process.env.REACT_APP_REMOTE_MOCK_API === 'true',
-    title: `${process.env.REACT_APP_TITLE}`,
-    titleImage: `${process.env.REACT_APP_TITLE_IMAGE}`,
-    titleBarColor: `${process.env.REACT_APP_TITLE_BAR_COLOR}`,
-    subTitle: `${process.env.REACT_APP_SUBTITLE}`,
-    dfspImg: `${process.env.REACT_APP_DFSP_IMG}`,
+    title: process.env.REACT_APP_TITLE ?? '',
+    titleImage: process.env.REACT_APP_TITLE_IMAGE ?? '',
+    titleBarColor: process.env.REACT_APP_TITLE_BAR_COLOR ?? '',
+    subTitle: process.env.REACT_APP_SUBTITLE ?? '',
+    dfspImg: process.env.REACT_APP_DFSP_IMG ?? '',
   };
 
   const config = { ...defaults };
