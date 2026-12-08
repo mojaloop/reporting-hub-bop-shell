@@ -25,7 +25,10 @@ module.exports = {
   },
   rules: {
     '@typescript-eslint/explicit-module-boundary-types': 'off',
-    '@typescript-eslint/no-unused-vars': ['warn', { 'varsIgnorePattern': '^Window$' }],
+    '@typescript-eslint/no-unused-vars': [
+      'warn',
+      { 'varsIgnorePattern': '^Window$', 'ignoreRestSiblings': true },
+    ],
     'prettier/prettier': [
       'error',
       {

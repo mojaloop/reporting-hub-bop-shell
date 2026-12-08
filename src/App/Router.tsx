@@ -26,10 +26,7 @@ function getRoutes(remotes: Remote[], authConfig: AuthConfig) {
   });
 }
 
-interface HomeRouteProps {
-  remotes: Remote[];
-}
-function HomeRoute({ remotes }: HomeRouteProps) {
+function HomeRoute() {
   return (
     <div className="home-route-container">
       <div className="home-heading">
@@ -78,7 +75,7 @@ function Router({ remotes }: RouterProps) {
       <Layout.Page>
         <Switch>
           <Route exact path="/">
-            <HomeRoute remotes={remotes} />
+            <HomeRoute />
           </Route>
           {getRoutes(remotes, authConfig)}
           <Route path="*">
